@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WC 2026 — The Forecast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Archivo+Black&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<!-- ── HERO: night stadium ─────────────────────────────── -->
+<header class="hero" id="top">
+  <div class="pitch" aria-hidden="true">
+    <svg viewBox="0 0 1000 620" preserveAspectRatio="xMidYMax slice">
+      <rect x="20" y="20" width="960" height="580" class="line" fill="none"/>
+      <line x1="20" y1="310" x2="980" y2="310" class="line"/>
+      <circle cx="500" cy="310" r="92" class="line" fill="none"/>
+      <circle cx="500" cy="310" r="3" class="line-fill"/>
+      <rect x="320" y="20" width="360" height="150" class="line" fill="none"/>
+      <rect x="410" y="20" width="180" height="55" class="line" fill="none"/>
+      <rect x="320" y="450" width="360" height="150" class="line" fill="none"/>
+      <rect x="410" y="545" width="180" height="55" class="line" fill="none"/>
+    </svg>
+  </div>
+  <div class="floodlight"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="kicker reveal">FIFA World Cup 2026 &middot; 48 teams &middot; 20,000 simulated tournaments</div>
+      <h1 class="reveal" style="--d:.08s">THE<br><span class="grad">FORECAST</span></h1>
+      <p class="sub reveal" style="--d:.16s">A Dixon-Coles goal model with backtested memory, FIFA's
+      official bracket down to the third-place rules, and one prediction the bracket
+      keeps whispering: <em>expect a dark horse.</em></p>
+      <div class="chips reveal" style="--d:.24s" id="meta-chips"></div>
+    </div>
+    <div class="podium" id="podium"></div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span class="ball">⚽</span><span class="cue-text">scroll</span></div>
+</header>
+
+<!-- ── sticky scrollspy nav ────────────────────────────── -->
+<nav class="nav" id="nav">
+  <a href="#contenders">Contenders</a>
+  <a href="#finals">The Final</a>
+  <a href="#groups">Groups</a>
+  <a href="#horses">Dark Horses</a>
+  <a href="#bracket">The Road</a>
+  <a href="#model">The Model</a>
+</nav>
+
+<main>
+
+  <!-- ── contenders ──────────────────────────────────── -->
+  <section id="contenders">
+    <div class="sec-head reveal">
+      <span class="sec-num">01</span>
+      <h2>The Contenders</h2>
+      <p>Title probability across 20,000 tournaments. Nobody clears 15% — this format was built for chaos.</p>
+    </div>
+    <div class="card reveal" style="--d:.1s">
+      <div class="bars" id="win-bars"></div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
+
+  <!-- ── finals ──────────────────────────────────────── -->
+  <section id="finals">
+    <div class="sec-head reveal">
+      <span class="sec-num">02</span>
+      <h2>The Final</h2>
+      <p>July 19, 2026 &middot; MetLife Stadium. The matchups the simulations book most often.</p>
+    </div>
+    <div class="tickets" id="finals-list"></div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
+
+  <!-- ── groups ──────────────────────────────────────── -->
+  <section id="groups">
+    <div class="sec-head reveal">
+      <span class="sec-num">03</span>
+      <h2>Group Stage</h2>
+      <p>Probability of reaching the Round of 32 — top two go through, plus the eight best third-placed sides. Hosts carry home advantage.</p>
+    </div>
+    <div class="groups-grid" id="groups-grid"></div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
+
+  <!-- ── dark horses ─────────────────────────────────── -->
+  <section id="horses">
+    <div class="sec-head reveal">
+      <span class="sec-num">04</span>
+      <h2>The Dark Horse Prediction</h2>
+      <p id="precedent-line"></p>
+    </div>
+
+    <div class="tier-banner" id="tier-banner"></div>
+    <div class="horse-cards" id="horse-cards"></div>
+
+    <div class="card reveal">
+      <h3 class="card-title">The full outsider board <span class="muted" id="horse-board-sub"></span></h3>
+      <div class="table-wrap"><table id="horse-table"></table></div>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
+
+  <!-- ── bracket heatmap ─────────────────────────────── -->
+  <section id="bracket">
+    <div class="sec-head reveal">
+      <span class="sec-num">05</span>
+      <h2>The Road to July 19</h2>
+      <p>Probability of reaching each stage, top 20 teams. Cumulative — every step right gets harder.</p>
+    </div>
+    <div class="card reveal table-wrap">
+      <table id="heatmap"></table>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>
+
+  <!-- ── model ───────────────────────────────────────── -->
+  <section id="model">
+    <div class="sec-head reveal">
+      <span class="sec-num">06</span>
+      <h2>The Model</h2>
+      <p>Every number above is honest: parameters chosen by backtest, never by feel.</p>
+    </div>
+    <div class="grid-3" id="model-stats"></div>
+    <div class="card reveal">
+      <div class="prose">
+        <p><strong>Goal rates.</strong> A Dixon-Coles Poisson model with the low-score correction,
+        fit on a decade of internationals up to the eve of the tournament. The time decay was
+        grid-searched against the 2022 World Cup and Euro/Copa 2024 — 147 held-out matches.
+        A slow, ~3.8-year half-life won; heavier recency weighting scored measurably worse.</p>
+        <p><strong>What didn't make the cut.</strong> An Elo blend (tuned weight: zero) and an
+        XGBoost feature model (log-loss 1.072 vs the production 0.986). Both are reported, neither
+        drives a single prediction.</p>
+        <p><strong>Tournament rules.</strong> FIFA's official Round-of-32 template (matches 73–88),
+        pool-constrained third-place assignment, full group tiebreakers
+        (points → GD → GF → head-to-head → ranking), host advantage in group games, extra time
+        and penalties in the knockouts.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-line"></div>
+  <span>International results through <span id="meta-results"></span> &middot;
+  FIFA ranking release <span id="meta-ranking"></span> &middot;
+  holdout log-loss <span id="meta-ll"></span> (bookmaker range ≈ 0.96–1.00)</span>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.149.0/three.min.js"></script>
+<script src="fx.js"></script>
+</body>
+</html>
